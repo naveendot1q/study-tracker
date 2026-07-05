@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+/* Manual, class-based dark mode (Tailwind v4 defaults to prefers-color-scheme,
+   this line switches it to the `.dark` class we toggle in ThemeProvider). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Light mode - "paper + brass" */
+  --color-paper: #f7f5f1;
+  --color-paper-raised: #ffffff;
+  --color-paper-sunken: #eeebe3;
+  --color-hair: #e2ddd2;
+  --color-ink: #1b1a17;
+  --color-ink-soft: #75726a;
+
+  /* Dark mode - "midnight desk" */
+  --color-midnight: #0d0d0f;
+  --color-midnight-raised: #17171b;
+  --color-midnight-sunken: #1e1e23;
+  --color-seam: #2a2a30;
+  --color-bone: #ededea;
+  --color-bone-soft: #8e8e96;
+
+  /* Shared accent */
+  --color-brass: #b9741f;
+  --color-brass-dark: #e8a33d;
+  --color-brass-soft: #f1ddbb;
+  --color-brass-soft-dark: #3a2e18;
+  --color-moss: #4f7a4a;
+  --color-moss-dark: #7fa37a;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-hair);
+  }
+  .dark * {
+    border-color: var(--color-seam);
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .dark body {
+    background-color: var(--color-midnight);
+    color: var(--color-bone);
+  }
+  ::selection {
+    background-color: var(--color-brass-soft);
+  }
+  .dark ::selection {
+    background-color: var(--color-brass-soft-dark);
+  }
+  /* Visible keyboard focus everywhere, no exceptions. */
+  :focus-visible {
+    outline: 2px solid var(--color-brass-dark);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Tabular figures for every numeric readout (timer, stats, dates) so
+   digits never shift width as they change. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
